@@ -2,7 +2,7 @@
 
 <h1 align="center">Chill Launcher</h1>
 
-<p align="center"><b>A free Minecraft launcher for Windows – mods, one-click FPS boost, world backups and playing with friends without a server.</b></p>
+<p align="center"><b>All your games in one free launcher for Windows – Minecraft, Fortnite, Roblox and Steam. Plus mods, one-click FPS boost, world backups and playing with friends for Minecraft.</b></p>
 
 <p align="center">
   <a href="https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe"><b>⬇ Download for Windows</b></a> ·
@@ -10,9 +10,15 @@
   <a href="https://cookiedaman.github.io/chill-launcher/">Deutsch</a>
 </p>
 
-![Chill Launcher mods page](shots/mods.png)
+![Chill Launcher](shots/home.png)
 
 ## Features
+
+- **All your games in one place** – Minecraft Java & Bedrock, Fortnite, Roblox, Roblox Studio and every installed Steam game, found automatically
+- **Ctrl+K search**, playtime stats, Discord status, accent colours and custom backgrounds
+- **Auto-updates** – no reinstalling
+
+### Extra for Minecraft
 
 - **Profiles for every Minecraft version** – Vanilla, Fabric, Quilt, Forge and NeoForge
 - **Mods, shaders and resource packs from Modrinth** – search and install in one click, plus ready-made modpacks
@@ -21,9 +27,6 @@
 - **Play with friends for free** – open your world to the internet without a server or port forwarding, share a profile code so friends get the same mods
 - **Automatic world backups** – changed worlds are saved before every launch, restore in two clicks
 - **Switch to a new Minecraft version** – copies your profile and grabs compatible mods
-- **Ctrl+K search**, playtime stats, Discord status, accent colours and custom backgrounds
-- **Also starts** Minecraft Bedrock, Fortnite, Roblox, Roblox Studio and your Steam games
-- **Auto-updates** – no reinstalling
 
 > The launcher's menus are currently in German.
 
@@ -40,7 +43,7 @@
 2. Double-click it – no installer needed
 3. If Windows SmartScreen shows a blue window: click **More info → Run anyway** (the app isn't code-signed yet)
 
-You need your own Microsoft account that owns Minecraft. Your password is only ever entered on Microsoft's page.
+You need to own the games you play – for Minecraft Java that means a Microsoft account that owns Minecraft. Your password is only ever entered on Microsoft's page.
 
 ## FAQ
 

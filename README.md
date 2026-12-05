@@ -16,6 +16,7 @@
 
 - **All your games in one place** – Minecraft Java & Bedrock, Fortnite, Roblox, Roblox Studio and every installed Steam game, found automatically
 - **Ctrl+K search**, playtime stats, Discord status, accent colours and custom backgrounds
+- **Built-in assistant** (Ctrl+J) – ask for mods, shaders or texture packs and install them in one click, get help with lag and crashes. Free, no account
 - **Auto-updates** – no reinstalling
 
 ### Extra for Minecraft

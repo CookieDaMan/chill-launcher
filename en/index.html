@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chill Launcher – free Minecraft launcher with mods, FPS boost &amp; friends</title>
+<meta name="description" content="Free Minecraft launcher for Windows: profiles, mods from Modrinth, one-click FPS boost, world backups and open your world to friends without a server. Plus Fortnite, Roblox and Steam.">
+<link rel="canonical" href="https://cookiedaman.github.io/chill-launcher/en/">
+<link rel="alternate" hreflang="de" href="https://cookiedaman.github.io/chill-launcher/">
+<link rel="alternate" hreflang="en" href="https://cookiedaman.github.io/chill-launcher/en/">
+<link rel="alternate" hreflang="x-default" href="https://cookiedaman.github.io/chill-launcher/en/">
+<link rel="icon" href="../icon.png">
+<meta name="theme-color" content="#3b2399">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chill Launcher">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Chill Launcher – free Minecraft launcher">
+<meta property="og:description" content="Mods, one-click FPS boost, world backups and free multiplayer with friends – no server needed.">
+<meta property="og:url" content="https://cookiedaman.github.io/chill-launcher/en/">
+<meta property="og:image" content="https://cookiedaman.github.io/chill-launcher/shots/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cookiedaman.github.io/chill-launcher/shots/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chill Launcher","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","description":"Free Minecraft launcher with mods, FPS boost, world backups and playing with friends without a server.","url":"https://cookiedaman.github.io/chill-launcher/en/","downloadUrl":"https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe","image":"https://cookiedaman.github.io/chill-launcher/shots/og.png","screenshot":"https://cookiedaman.github.io/chill-launcher/shots/mods.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a relaxed games launcher for friends, warm and playful
+   IDEA   a sunset over a blocky pixel world, the same scene as the app icon
+   PICTURE layered sunset sky, pixel hills, the glasses grass-block icon floating with its shadow
+   COLOUR sunset purple #4a2aa8 to pink #f06ea0 to turquoise #28b4cd, ink white on the scene, deep night #160f2e below
+   TYPE   Fredoka (rounded, game-like) + Nunito
+   LAYOUT laptop: scene band with title + download left, icon right; then features, install steps, footer. phone: stacked title, icon, button */
+:root{color-scheme:dark;--bg:#160f2e;--ink:#f4f0ff;--soft:#c9bfe8;--card:#211845;--line:#3a2d6b;--pink:#f06ea0;--teal:#28b4cd;--sun:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sun)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px);position:relative;z-index:2}
+nav img{width:36px;height:36px}
+nav b{font:600 20px Fredoka,sans-serif}
+nav .sp{flex:1}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:8px 10px;border-radius:10px}
+nav a:hover{background:#ffffff22}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#3b2399 0%,#7a3bc0 34%,#f06ea0 62%,#ffb27a 74%,#28b4cd 100%)}
+.hero svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:46%;display:block}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:24px max(5vw,16px) clamp(120px,16vw,200px)}
+h1{font:700 clamp(44px,7vw,80px)/1.02 Fredoka,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-shadow:0 3px 0 #2a1470}
+.lead{font-size:18px;max-width:30em;margin:0 0 26px;color:#fff;text-shadow:0 1px 2px #2a147088}
+.dl{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border:0;border-radius:16px;background:#fff;color:#3b2399;font:700 20px Fredoka,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #2a1470;transition:transform .12s}
+.dl:hover{transform:translateY(-2px)}
+.dl:active{transform:translateY(3px);box-shadow:0 2px 0 #2a1470}
+.dl:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.dl svg{width:24px;height:24px}
+.meta{margin-top:14px;font-size:14px;color:#fff;opacity:.92}
+#msg{min-height:1.4em;margin-top:8px;font-weight:700;color:#fff}
+.logo{justify-self:center;width:min(100%,340px);aspect-ratio:1;position:relative}
+.logo img{width:100%;height:100%;filter:drop-shadow(0 18px 24px #2a147088);animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.logo img{animation:none}}
+h2{font:700 clamp(30px,4vw,42px)/1.05 Fredoka,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 28px;max-width:44em}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.game h3{font:600 21px Fredoka,sans-serif;margin:10px 0 6px}
+.game p{margin:0;color:var(--soft)}
+.game ul{margin:10px 0 0;padding-left:18px;color:var(--soft)}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;color:#160f2e}
+.c1{background:#7fdc6a}.c2{background:var(--sun)}.c3{background:#ff8fb8}.c4{background:#66c0f4}.c5{background:#c9a6ff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;padding:20px 20px 20px 72px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 22px Fredoka,sans-serif;background:linear-gradient(135deg,var(--pink),var(--teal));color:#fff}
+.step h3{font:600 19px Fredoka,sans-serif;margin:0 0 4px}
+.step p{margin:0;color:var(--soft)}
+.screen{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:#1c1440;border:1px solid var(--line);border-radius:18px;padding:20px}
+.ss{background:#f3f3f3;color:#1b1b1b;border-radius:10px;padding:16px;font:14px/1.45 "Segoe UI",system-ui,sans-serif;box-shadow:0 10px 0 #0c0820}
+.ss b{display:block;font-size:20px;font-weight:600;color:#0b4c8c;margin-bottom:6px}
+.ss .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.ss span{border:1px solid #bbb;border-radius:4px;padding:4px 12px;background:#fff}
+.ss .hl{outline:3px solid var(--pink);outline-offset:2px}
+.ss u{color:#0b4c8c}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;min-height:28px}
+.faq p{color:var(--soft);margin:10px 0 0}
+.cta{text-align:center;background:linear-gradient(180deg,var(--bg),#2a1a5e)}
+footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px}
+.shots img{width:100%;height:auto;display:block;border-radius:10px}
+.shots figcaption{color:var(--soft);font-size:14px;padding:8px 4px 2px}
+.lang{border:1px solid #ffffff55}
+@media(max-width:820px){.shots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.screen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr);text-align:center}.lead{margin-inline:auto}.logo{order:-1;width:min(60vw,220px)}nav .sp~a{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="wrap">
+    <img src="../icon.png" alt="">
+    <b>Chill Launcher</b>
+    <span class="sp"></span>
+    <a href="#spiele">Features</a>
+    <a href="#bilder">Screenshots</a>
+    <a href="#installieren">Install</a>
+    <a href="#fragen">FAQ</a>
+    <a class="lang" href="../" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+  <div class="hgrid wrap">
+    <div>
+      <h1>Minecraft.<br>But chill.</h1>
+      <p class="lead">The free Minecraft launcher for Windows: profiles and mods in one click, FPS boost, world backups and open your world to friends – no server needed. Plus Fortnite, Roblox and your Steam games.</p>
+      <a class="dl" href="https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+        Download for Windows
+      </a>
+      <div class="meta">Free · Windows 10 &amp; 11 · under 1 MB · auto-updates · menus currently in German</div>
+    </div>
+    <div class="logo"><img src="../icon.png" alt="Chill Launcher logo: grass block with sunglasses"></div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="880" cy="190" r="110" fill="#ffd27a" opacity=".55"/>
+    <path d="M0 210 Q200 150 380 200 T760 180 T1200 170 V300 H0Z" fill="#6a3fb8" opacity=".55"/>
+    <path d="M0 250 Q260 200 520 240 T1200 220 V300 H0Z" fill="#3e2a8c" opacity=".8"/>
+    <g id="px"></g>
+  </svg>
+</header>
+
+<main>
+  <section class="band" id="spiele">
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <p class="sub">Everything you need for modded Minecraft – no messing around with folders and files.</p>
+      <div class="games">
+        <article class="game">
+          <span class="chip c1">Minecraft Java</span>
+          <h3>Profiles &amp; mods</h3>
+          <p>Separate profiles for every version, with Fabric, Quilt, Forge or NeoForge.</p>
+          <ul><li>Mods, shaders and resource packs from Modrinth</li><li>Modpacks in one click</li><li>Mod updates: update everything at once</li><li>Move a profile to a new Minecraft version</li></ul>
+        </article>
+        <article class="game">
+          <span class="chip c2">FPS boost</span>
+          <h3>More FPS, one click</h3>
+          <p>Installs Sodium, Lithium, FerriteCore, Entity Culling and ImmediatelyFast for your version.</p>
+        </article>
+        <article class="game">
+          <span class="chip c1">Friends</span>
+          <h3>Play together for free</h3>
+          <p>One click opens your world to the internet – no paid server, no port forwarding. Share a profile code and your friends get the exact same mods.</p>
+        </article>
+        <article class="game">
+          <span class="chip c5">Safety</span>
+          <h3>World backups</h3>
+          <p>Changed worlds are backed up automatically before every launch. Something broke? Two clicks and it's back.</p>
+        </article>
+        <article class="game">
+          <span class="chip c4">All in one place</span>
+          <h3>Fortnite, Roblox &amp; Steam</h3>
+          <p>Bedrock worlds, Fortnite, Roblox, Roblox Studio and your Steam games. Ctrl+K searches everything.</p>
+        </article>
+        <article class="game">
+          <span class="chip c3">Extras</span>
+          <h3>Your launcher</h3>
+          <p>Playtime stats, Discord status, accent colours, your own background image and automatic updates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="bilder">
+    <div class="wrap">
+      <h2>Screenshots</h2>
+      <p class="sub">Real screenshots from the launcher (menus are in German for now).</p>
+      <div class="shots">
+        <figure><img src="../shots/home.png" width="1280" height="760" loading="lazy" alt="Chill Launcher home screen with Minecraft Java and the LAUNCH button"><figcaption>One click and Minecraft starts with your profile.</figcaption></figure>
+        <figure><img src="../shots/mods.png" width="1280" height="760" loading="lazy" alt="Mods page with Sodium, Lithium, e4mc and an update button"><figcaption>Toggle mods, one-click updates, FPS boost.</figcaption></figure>
+        <figure><img src="../shots/worlds.png" width="1280" height="760" loading="lazy" alt="Worlds page with backup button"><figcaption>Your worlds with automatic backups.</figcaption></figure>
+        <figure><img src="../shots/settings.png" width="1280" height="760" loading="lazy" alt="Chill Launcher settings"><figcaption>Settings: colours, RAM, backups, autostart and more.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="installieren">
+    <div class="wrap">
+      <h2>Ready in 30 seconds</h2>
+      <p class="sub">No installer needed. The launcher finds your games by itself.</p>
+      <div class="steps">
+        <div class="step"><h3>Download</h3><p>Hit the button above. If your browser asks, click “Keep”.</p></div>
+        <div class="step"><h3>Start</h3><p>Put “ChillLauncher.exe” on your desktop and double-click it.</p></div>
+        <div class="step"><h3>Windows warning</h3><p>If a blue window shows up: click “More info”, then “Run anyway”.</p></div>
+      </div>
+      <div class="screen">
+        <div class="ss" aria-hidden="true">
+          <b>Windows protected your PC</b>
+          Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br>
+          <u class="hl">More info</u>
+          <div class="bt"><span class="hl">Run anyway</span><span>Don't run</span></div>
+        </div>
+        <p style="margin:0;color:var(--soft)">This happens with every new app that isn't signed by a big company. The launcher is a small hobby project, so Windows doesn't know it yet. After the first start Windows won't ask again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="fragen">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <details><summary>Is Chill Launcher free?</summary><p>Yes, completely. No ads, no subscription.</p></details>
+      <details><summary>Do I need to own Minecraft?</summary><p>Yes. You play with your own Microsoft account that owns Minecraft. The launcher shows you how to sign in the first time.</p></details>
+      <details><summary>Do I have to sign in?</summary><p>Only for Minecraft Java. Bedrock, Fortnite and Roblox use their own apps and logins – Chill Launcher just starts them. You only ever type your password on Microsoft's own page.</p></details>
+      <details><summary>How do I play with friends?</summary><p>Open your profile, press “Open world for friends” and start your world. You get an address your friends enter in Multiplayer. No server and no port forwarding needed.</p></details>
+      <details><summary>Where does the launcher keep my stuff?</summary><p>In your Windows user folder under “AppData\Roaming\ChillLauncher”. Saved logins are encrypted by Windows and stay on your PC.</p></details>
+      <details><summary>Do I need Java?</summary><p>No. The launcher downloads the right Java version from Mojang on the first Minecraft start.</p></details>
+      <details><summary>How do I get updates?</summary><p>Automatically. The launcher checks for a new version when it starts and shows a notice – one click and you're done. Your profiles stay as they are.</p></details>
+      <details><summary>Does it run on Mac or phone?</summary><p>No, only on Windows 10 and 11.</p></details>
+    </div>
+  </section>
+
+  <section class="band cta">
+    <div class="wrap">
+      <h2>Ready to chill?</h2>
+      <p class="sub" style="margin-inline:auto">Free, tiny and ready right away. For Windows 10 and 11.</p>
+      <a class="dl" href="https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe">Download now</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Chill Launcher · <a href="https://github.com/CookieDaMan/chill-launcher/releases">All versions</a> · <a href="../" hreflang="de">Deutsch</a></span>
+  <span>Fan project. Not affiliated with Mojang, Microsoft, Epic Games or Roblox.</span>
+</footer>
+
+<script>
+{
+  // pixel grass blocks at the bottom of the scene
+  const g = document.getElementById('px');
+  let s = 7, out = '';
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let x = 0; x < 1200; x += 40) {
+    const h = 1 + Math.floor(rnd() * 2);
+    for (let k = 0; k < h; k++) {
+      const y = 300 - 40 * (k + 1) + 10;
+      out += `<rect x="${x}" y="${y}" width="40" height="40" fill="#8a5a3a"/><rect x="${x}" y="${y}" width="40" height="11" fill="${k === h - 1 ? '#6ec448' : '#8a5a3a'}"/><rect x="${x}" y="${y}" width="40" height="40" fill="none" stroke="#00000022"/>`;
+    }
+  }
+  g.innerHTML = out;
+
+}
+</script>
+</body>
+</html>

@@ -2,7 +2,9 @@
   "url": "",
   "prices": {
     "wings_dragon": "2,99 €", "wings_angel": "2,99 €", "wings_demon": "2,99 €",
+    "wings_phoenix": "3,49 €", "wings_crystal": "3,49 €", "wings_butterfly": "2,49 €", "wings_mech": "3,49 €",
     "hat_crown": "1,99 €", "hat_halo": "1,99 €", "hat_tophat": "1,49 €",
+    "hat_witch": "1,49 €", "hat_viking": "1,99 €", "hat_devil": "1,49 €", "hat_fox": "0,99 €", "hat_headphones": "1,49 €",
     "tag_gold": "0,99 €", "tag_rainbow": "0,99 €", "tag_fire": "0,99 €"
   }
 }

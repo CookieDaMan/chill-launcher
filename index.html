@@ -50,7 +50,7 @@ h2{font:700 clamp(30px,4vw,42px)/1.05 Fredoka,sans-serif;letter-spacing:-.02em;m
 .game p{margin:0;color:var(--soft)}
 .game ul{margin:10px 0 0;padding-left:18px;color:var(--soft)}
 .chip{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;color:#160f2e}
-.c1{background:#7fdc6a}.c2{background:var(--sun)}.c3{background:#ff8fb8}
+.c1{background:#7fdc6a}.c2{background:var(--sun)}.c3{background:#ff8fb8}.c4{background:#66c0f4}.c5{background:#c9a6ff}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
 .step{position:relative;padding:20px 20px 20px 72px;background:var(--card);border:1px solid var(--line);border-radius:18px}
 .step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 22px Fredoka,sans-serif;background:linear-gradient(135deg,var(--pink),var(--teal));color:#fff}
@@ -86,7 +86,7 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1p
   <div class="hgrid wrap">
     <div>
       <h1>Alle deine Games.<br>Ein Klick.</h1>
-      <p class="lead">Minecraft, Fortnite und Roblox in einem gemütlichen Launcher. Profile, Mods und Welten an einem Ort, ohne Gefummel.</p>
+      <p class="lead">Minecraft, Fortnite, Roblox und deine Steam-Spiele in einem gemütlichen Launcher. Profile, Mods und Welten an einem Ort, ohne Gefummel.</p>
       <a class="dl" href="https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
         Für Windows herunterladen
@@ -113,7 +113,7 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1p
           <span class="chip c1">Minecraft Java</span>
           <h3>Profile &amp; Mods</h3>
           <p>Eigene Profile für jede Version, mit Fabric oder Quilt.</p>
-          <ul><li>Mods direkt von Modrinth suchen und installieren</li><li>RAM pro Profil einstellen</li><li>Accounts oben rechts wechseln</li></ul>
+          <ul><li>Mods, Shader und Resourcepacks von Modrinth</li><li>Fertige Modpacks mit einem Klick</li><li>Server speichern und direkt beitreten</li><li>Skin wechseln und Screenshot-Galerie</li></ul>
         </article>
         <article class="game">
           <span class="chip c1">Minecraft Bedrock</span>
@@ -130,6 +130,16 @@ footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1p
           <span class="chip c3">Roblox</span>
           <h3>Roblox &amp; Studio</h3>
           <p>Roblox und Roblox Studio starten, beide mit ihrem echten Logo in der Leiste.</p>
+        </article>
+        <article class="game">
+          <span class="chip c4">Steam</span>
+          <h3>Deine Bibliothek</h3>
+          <p>Findet alle installierten Steam-Spiele von selbst, mit großem Spielbild. Unerwünschte per Rechtsklick ausblenden.</p>
+        </article>
+        <article class="game">
+          <span class="chip c5">Statistik</span>
+          <h3>Spielzeit</h3>
+          <p>Wie lange du heute und diese Woche was gespielt hast, als Diagramm pro Tag und pro Spiel.</p>
         </article>
       </div>
     </div>

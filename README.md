@@ -25,6 +25,7 @@
 - **Mod updates** – see which mods are outdated and update them all at once
 - **⚡ FPS boost** – one click installs Sodium, Lithium, FerriteCore, Entity Culling and ImmediatelyFast
 - **Play with friends for free** – open your world to the internet without a server or port forwarding, share a profile code so friends get the same mods
+- **Capes** – pick one of 6 free capes; friends using Chill Launcher see it in game (Fabric 26.3)
 - **Automatic world backups** – changed worlds are saved before every launch, restore in two clicks
 - **Switch to a new Minecraft version** – copies your profile and grabs compatible mods
 

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chill Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a relaxed games launcher for friends, warm and playful
+   IDEA   a sunset over a blocky pixel world, the same scene as the app icon
+   PICTURE layered sunset sky, pixel hills, the glasses grass-block icon floating with its shadow
+   COLOUR sunset purple #4a2aa8 to pink #f06ea0 to turquoise #28b4cd, ink white on the scene, deep night #160f2e below
+   TYPE   Fredoka (rounded, game-like) + Nunito
+   LAYOUT laptop: scene band with title + download left, icon right; then features, install steps, footer. phone: stacked title, icon, button */
+:root{color-scheme:dark;--bg:#160f2e;--ink:#f4f0ff;--soft:#c9bfe8;--card:#211845;--line:#3a2d6b;--pink:#f06ea0;--teal:#28b4cd;--sun:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sun)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px max(5vw,16px);position:relative;z-index:2}
+nav img{width:36px;height:36px}
+nav b{font:600 20px Fredoka,sans-serif}
+nav .sp{flex:1}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;padding:8px 10px;border-radius:10px}
+nav a:hover{background:#ffffff22}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#3b2399 0%,#7a3bc0 34%,#f06ea0 62%,#ffb27a 74%,#28b4cd 100%)}
+.hero svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:46%;display:block}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:24px max(5vw,16px) clamp(120px,16vw,200px)}
+h1{font:700 clamp(44px,7vw,80px)/1.02 Fredoka,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-shadow:0 3px 0 #2a1470}
+.lead{font-size:18px;max-width:30em;margin:0 0 26px;color:#fff;text-shadow:0 1px 2px #2a147088}
+.dl{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 26px;border:0;border-radius:16px;background:#fff;color:#3b2399;font:700 20px Fredoka,sans-serif;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #2a1470;transition:transform .12s}
+.dl:hover{transform:translateY(-2px)}
+.dl:active{transform:translateY(3px);box-shadow:0 2px 0 #2a1470}
+.dl:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.dl svg{width:24px;height:24px}
+.meta{margin-top:14px;font-size:14px;color:#fff;opacity:.92}
+#msg{min-height:1.4em;margin-top:8px;font-weight:700;color:#fff}
+.logo{justify-self:center;width:min(100%,340px);aspect-ratio:1;position:relative}
+.logo img{width:100%;height:100%;filter:drop-shadow(0 18px 24px #2a147088);animation:bob 4.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.logo img{animation:none}}
+h2{font:700 clamp(30px,4vw,42px)/1.05 Fredoka,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 28px;max-width:44em}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.game h3{font:600 21px Fredoka,sans-serif;margin:10px 0 6px}
+.game p{margin:0;color:var(--soft)}
+.game ul{margin:10px 0 0;padding-left:18px;color:var(--soft)}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;color:#160f2e}
+.c1{background:#7fdc6a}.c2{background:var(--sun)}.c3{background:#ff8fb8}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;padding:20px 20px 20px 72px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 22px Fredoka,sans-serif;background:linear-gradient(135deg,var(--pink),var(--teal));color:#fff}
+.step h3{font:600 19px Fredoka,sans-serif;margin:0 0 4px}
+.step p{margin:0;color:var(--soft)}
+.screen{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:#1c1440;border:1px solid var(--line);border-radius:18px;padding:20px}
+.ss{background:#f3f3f3;color:#1b1b1b;border-radius:10px;padding:16px;font:14px/1.45 "Segoe UI",system-ui,sans-serif;box-shadow:0 10px 0 #0c0820}
+.ss b{display:block;font-size:20px;font-weight:600;color:#0b4c8c;margin-bottom:6px}
+.ss .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.ss span{border:1px solid #bbb;border-radius:4px;padding:4px 12px;background:#fff}
+.ss .hl{outline:3px solid var(--pink);outline-offset:2px}
+.ss u{color:#0b4c8c}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;min-height:28px}
+.faq p{color:var(--soft);margin:10px 0 0}
+.cta{text-align:center;background:linear-gradient(180deg,var(--bg),#2a1a5e)}
+footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.screen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hgrid{grid-template-columns:minmax(0,1fr);text-align:center}.lead{margin-inline:auto}.logo{order:-1;width:min(60vw,220px)}nav .sp~a{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="wrap">
+    <img src="icon.png" alt="">
+    <b>Chill Launcher</b>
+    <span class="sp"></span>
+    <a href="#spiele">Spiele</a>
+    <a href="#installieren">Installieren</a>
+    <a href="#fragen">Fragen</a>
+  </nav>
+  <div class="hgrid wrap">
+    <div>
+      <h1>Alle deine Games.<br>Ein Klick.</h1>
+      <p class="lead">Minecraft, Fortnite und Roblox in einem gemütlichen Launcher. Profile, Mods und Welten an einem Ort, ohne Gefummel.</p>
+      <a class="dl" href="https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+        Für Windows herunterladen
+      </a>
+      <div class="meta">Neueste Version · Windows 10 &amp; 11 · ca. 230 KB</div>
+    </div>
+    <div class="logo"><img src="icon.png" alt="Chill Launcher Logo: Grasblock mit Sonnenbrille"></div>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="880" cy="190" r="110" fill="#ffd27a" opacity=".55"/>
+    <path d="M0 210 Q200 150 380 200 T760 180 T1200 170 V300 H0Z" fill="#6a3fb8" opacity=".55"/>
+    <path d="M0 250 Q260 200 520 240 T1200 220 V300 H0Z" fill="#3e2a8c" opacity=".8"/>
+    <g id="px"></g>
+  </svg>
+</header>
+
+<main>
+  <section class="band" id="spiele">
+    <div class="wrap">
+      <h2>Was drin ist</h2>
+      <p class="sub">Links in der Leiste sind deine Spiele in Gruppen sortiert. Gruppe anklicken, aufklappen, spielen.</p>
+      <div class="games">
+        <article class="game">
+          <span class="chip c1">Minecraft Java</span>
+          <h3>Profile &amp; Mods</h3>
+          <p>Eigene Profile für jede Version, mit Fabric oder Quilt.</p>
+          <ul><li>Mods direkt von Modrinth suchen und installieren</li><li>RAM pro Profil einstellen</li><li>Accounts oben rechts wechseln</li></ul>
+        </article>
+        <article class="game">
+          <span class="chip c1">Minecraft Bedrock</span>
+          <h3>Welten verwalten</h3>
+          <p>Alle Welten und Packs auf einen Blick.</p>
+          <ul><li>Welten mit einem Klick sichern</li><li>Welten und Packs per Drag &amp; Drop importieren</li></ul>
+        </article>
+        <article class="game">
+          <span class="chip c2">Epic Games</span>
+          <h3>Fortnite</h3>
+          <p>Startet Fortnite direkt über den Epic Games Launcher, ohne Umweg über die Bibliothek.</p>
+        </article>
+        <article class="game">
+          <span class="chip c3">Roblox</span>
+          <h3>Roblox &amp; Studio</h3>
+          <p>Roblox und Roblox Studio starten, beide mit ihrem echten Logo in der Leiste.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="installieren">
+    <div class="wrap">
+      <h2>In 30 Sekunden drauf</h2>
+      <p class="sub">Keine Installation nötig. Der Launcher findet deine Spiele von selbst.</p>
+      <div class="steps">
+        <div class="step"><h3>Herunterladen</h3><p>Button oben drücken. Fragt der Browser nach, auf „Behalten“ klicken.</p></div>
+        <div class="step"><h3>Starten</h3><p>„ChillLauncher.exe“ am besten auf den Desktop legen und doppelklicken.</p></div>
+        <div class="step"><h3>Windows-Warnung</h3><p>Kommt ein blaues Fenster: „Weitere Informationen“ und dann „Trotzdem ausführen“.</p></div>
+      </div>
+      <div class="screen">
+        <div class="ss" aria-hidden="true">
+          <b>Der Computer wurde durch Windows geschützt</b>
+          Microsoft Defender SmartScreen hat den Start einer unbekannten App verhindert.<br>
+          <u class="hl">Weitere Informationen</u>
+          <div class="bt"><span class="hl">Trotzdem ausführen</span><span>Nicht ausführen</span></div>
+        </div>
+        <p style="margin:0;color:var(--soft)">Das passiert bei jeder neuen App, die nicht von einer großen Firma signiert ist. Der Launcher ist ein kleines Hobby-Projekt, deswegen kennt Windows ihn noch nicht. Nach dem ersten Start fragt Windows nicht mehr.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band faq" id="fragen">
+    <div class="wrap">
+      <h2>Fragen</h2>
+      <details><summary>Muss ich mich anmelden?</summary><p>Nur für Minecraft Java. Bedrock, Fortnite und Roblox nutzen ihre eigenen Apps und deren Login, der Chill Launcher startet sie nur.</p></details>
+      <details><summary>Wo speichert der Launcher meine Sachen?</summary><p>In deinem Windows-Benutzerordner unter „AppData\Roaming\ChillLauncher“. Gespeicherte Logins sind mit Windows verschlüsselt und bleiben auf deinem PC.</p></details>
+      <details><summary>Brauche ich Java?</summary><p>Nein. Der Launcher lädt beim ersten Minecraft-Start die passende Java-Version von Mojang selbst herunter.</p></details>
+      <details><summary>Wie bekomme ich Updates?</summary><p>Neue Versionen gibt es immer hier auf dieser Seite. Einfach neu herunterladen und die alte Datei ersetzen, deine Profile bleiben erhalten.</p></details>
+      <details><summary>Läuft das auf Mac oder Handy?</summary><p>Nein, nur auf Windows 10 und 11.</p></details>
+    </div>
+  </section>
+
+  <section class="band cta">
+    <div class="wrap">
+      <h2>Bereit zum Chillen?</h2>
+      <p class="sub" style="margin-inline:auto">Kostenlos, klein und sofort startklar.</p>
+      <a class="dl" href="https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe">Jetzt herunterladen</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Chill Launcher 1.0.0</span>
+  <span>Fanprojekt. Nicht verbunden mit Mojang, Microsoft, Epic Games oder Roblox.</span>
+</footer>
+
+<script>
+{
+  // Pixel-Grasblöcke am Boden der Szene
+  const g = document.getElementById('px');
+  let s = 7, out = '';
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let x = 0; x < 1200; x += 40) {
+    const h = 1 + Math.floor(rnd() * 2);
+    for (let k = 0; k < h; k++) {
+      const y = 300 - 40 * (k + 1) + 10;
+      out += `<rect x="${x}" y="${y}" width="40" height="40" fill="#8a5a3a"/><rect x="${x}" y="${y}" width="40" height="11" fill="${k === h - 1 ? '#6ec448' : '#8a5a3a'}"/><rect x="${x}" y="${y}" width="40" height="40" fill="none" stroke="#00000022"/>`;
+    }
+  }
+  g.innerHTML = out;
+
+}
+</script>
+</body>
+</html>

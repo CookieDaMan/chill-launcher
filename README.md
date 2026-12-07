@@ -5,7 +5,7 @@
 <p align="center"><b>All your games in one free launcher for Windows – Minecraft, Fortnite, Roblox and Steam. Plus mods, one-click FPS boost, world backups and playing with friends for Minecraft.</b></p>
 
 <p align="center">
-  <a href="https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe"><b>⬇ Download for Windows</b></a> ·
+  <a href="https://github.com/CookieDaMan/chill-launcher/releases/latest/download/Chill-Launcher.exe"><b>⬇ Download for Windows</b></a> ·
   <a href="https://cookiedaman.github.io/chill-launcher/en/">Website</a> ·
   <a href="https://cookiedaman.github.io/chill-launcher/">Deutsch</a>
 </p>
@@ -42,7 +42,7 @@
 
 ## Install
 
-1. [Download `ChillLauncher.exe`](https://github.com/CookieDaMan/chill-launcher/releases/latest/download/ChillLauncher.exe) (under 1 MB, Windows 10 & 11)
+1. [Download `ChillLauncher.exe`](https://github.com/CookieDaMan/chill-launcher/releases/latest/download/Chill-Launcher.exe) (under 1 MB, Windows 10 & 11)
 2. Double-click it – no installer needed
 3. If Windows SmartScreen shows a blue window: click **More info → Run anyway** (the app isn't code-signed yet)
 
